@@ -1,46 +1,42 @@
-package com.app.ecom;
+package com.app.ecom.service;
 
-import org.springframework.http.ResponseEntity;
+import com.app.ecom.model.User;
+import com.app.ecom.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class UserService {
 
     private static final Logger log = LoggerFactory.getLogger(UserService.class);
 
-    private List<User> userList=  new ArrayList<>();
-    private Long nextId = 1L;
+    private final UserRepository userRepository;
+
 
     public List<User> fetchUsers() {
-        return userList;
+        return userRepository.findAll();
     }
 
     public void addUsers(User user) {
-        user.setId(nextId++);
-        userList.add(user);
+        userRepository.save(user);
     }
 
-
-
     public Optional<User> findById(Long id) {
-        return userList.stream()
-                .filter(u -> u.getId().equals(id))
-                .findFirst();
+        return userRepository.findById(id);
     }
 
     public boolean updateUserById(Long id, User updatedUser) {
-        return userList.stream()
-                .filter(u -> u.getId().equals(id))
-                .findFirst()
+        return userRepository.findById(id)
                 .map(existingUser -> {
                     existingUser.setFirstName(updatedUser.getFirstName());
                     existingUser.setLastName(updatedUser.getLastName());
+                    userRepository.save(existingUser);
                     return true;
                 }).orElse(false);
     }

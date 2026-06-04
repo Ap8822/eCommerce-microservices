@@ -1,5 +1,7 @@
-package com.app.ecom;
+package com.app.ecom.controller;
 
+import com.app.ecom.model.User;
+import com.app.ecom.service.UserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
